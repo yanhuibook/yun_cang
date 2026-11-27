@@ -1,0 +1,22 @@
+# PHPStan 配置（S2 / P9）
+#
+# 安装（需外网，本机当前不可达 packagist/镜像，故尚未执行）：
+#   cd D:\software\yun_cang
+#   composer require --dev phpstan/phpstan phpstan/extension-installer thinkphp/phpstan-thinkphp
+#
+# 运行：
+#   vendor\bin\phpstan analyse        （或 composer stan）
+#
+# 说明：
+#   - phpstan/extension-installer 会自动加载 thinkphp/phpstan-thinkphp，
+#     不需要在 includes 里手写（装了扩展后 facade 的返回类型才准确）
+#   - phpVersion 80100：composer.json 要求 php >= 8.0
+#   - 先要求 0 error；若框架门面仍有大量误报，再生成 baseline：
+#     vendor\bin\phpstan analyse --generate-baseline
+parameters:
+    level: 7
+    phpVersion: 80100
+    paths:
+        - app
+        - config
+        - route

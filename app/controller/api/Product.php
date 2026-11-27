@@ -1,198 +1,154 @@
 <?php
+declare(strict_types=1);
+
 namespace app\controller\api;
 
+use app\BaseController;
+use app\model\Product as ProductModel;
+use app\model\StockMovement;
 use app\service\OperationLogger;
-use app\service\SettingsService;
+use app\service\ProductService;
+use app\validate\ProductValidate;
 use think\facade\Db;
-use think\facade\Session;
 use think\Request;
 use think\Response;
 
-class Product
+/**
+ * 商品接口。
+ *
+ * S2 改造点：
+ *   - 响应统一走 BaseController::success()/fail()（前端契约：code / message / HTTP 状态码不变）
+ *   - 列表筛选与分页由 ProductService（BaseService 的 DSL）负责
+ *   - 入参校验交给 ProductValidate（文案与改造前逐字一致）
+ *   - 读单条走模型（自动排除已软删除的行）；写操作仍用 Db 以保证写入行为不变
+ */
+class Product extends BaseController
 {
     public function index(Request $request): Response
     {
-        $page = max(1, (int) $request->get('page', 1));
-        $pageSize = 10;
-        $query = Db::name('products')->alias('p')
-            ->leftJoin('categories c', 'c.id = p.category_id')
-            ->field('p.*, c.name AS category_name');
-
-        $keyword = trim((string) $request->get('keyword', ''));
-        if ($keyword !== '') {
-            $query->whereLike('p.name', '%' . $keyword . '%');
-        }
-        $categoryId = (int) $request->get('category_id', 0);
-        if ($categoryId > 0) {
-            $query->where('p.category_id', $categoryId);
-        }
-        $status = (string) $request->get('status', '');
-        if (in_array($status, ['draft', 'on_sale', 'off_sale'], true)) {
-            $query->where('p.status', $status);
-        }
-
-        $total = (clone $query)->count();
-        $rows = $query->order('p.id', 'desc')->page($page, $pageSize)->select()->toArray();
-
-        return json([
-            'code' => 0,
-            'data' => [
-                'list' => $rows,
-                'total' => (int) $total,
-                'page' => $page,
-                'page_size' => $pageSize,
-            ],
-        ]);
+        // 筛选（keyword/category_id/status）与分页交给 ProductService 的声明式规则，
+        // 规则见 app/service/ProductService.php
+        return $this->success((new ProductService())->paginate($request->get(), 10));
     }
 
     public function show(Request $request, int $id): Response
     {
-        $row = Db::name('products')->where('id', $id)->find();
-        if (!$row) {
-            return json(['code' => 404, 'message' => '商品不存在'], 404);
+        $product = ProductModel::where('id', $id)->find();
+        if (!$product) {
+            return $this->fail(404, '商品不存在');
         }
-        return json(['code' => 0, 'data' => $row]);
+
+        return $this->success($product->toArray());
     }
 
     public function store(Request $request): Response
     {
-        $data = $this->validateInput($request, true);
-        if (isset($data['error'])) {
-            return json(['code' => 422, 'message' => $data['error']], 422);
-        }
+        $validator = new ProductValidate();
+        $data      = $validator->forCreate($request->post());
+        $validator->assertSkuUnique($data['sku']);
 
-        if (Db::name('products')->where('sku', $data['sku'])->find()) {
-            return json(['code' => 422, 'message' => 'SKU 已存在'], 422);
-        }
+        $id = (int) Db::name('products')->insertGetId($data);
+        OperationLogger::log($request, 'product.create', 'product', $id, [
+            'name' => $data['name'],
+            'sku'  => $data['sku'],
+        ]);
 
-        $id = Db::name('products')->insertGetId($data);
-        OperationLogger::log($request, 'product.create', 'product', $id, ['name' => $data['name'], 'sku' => $data['sku']]);
-
-        return json(['code' => 0, 'data' => ['id' => $id]]);
+        return $this->success(['id' => $id]);
     }
 
     public function update(Request $request, int $id): Response
     {
-        $existing = Db::name('products')->where('id', $id)->find();
+        $existing = ProductModel::where('id', $id)->find();
         if (!$existing) {
-            return json(['code' => 404, 'message' => '商品不存在'], 404);
+            return $this->fail(404, '商品不存在');
         }
-        $data = $this->validateInput($request, false);
-        if (isset($data['error'])) {
-            return json(['code' => 422, 'message' => $data['error']], 422);
-        }
-        if (isset($data['sku']) && $data['sku'] !== $existing['sku']) {
-            if (Db::name('products')->where('sku', $data['sku'])->where('id', '<>', $id)->find()) {
-                return json(['code' => 422, 'message' => 'SKU 已存在'], 422);
-            }
-        }
-        Db::name('products')->where('id', $id)->update($data);
-        OperationLogger::log($request, 'product.update', 'product', $id, ['name' => $data['name'] ?? $existing['name']]);
 
-        return json(['code' => 0, 'message' => '已更新']);
+        $validator = new ProductValidate();
+        $data      = $validator->forUpdate($request->post());
+
+        $sku = $data['sku'] ?? null;
+        if ($sku !== null && $sku !== (string) $existing->getAttr('sku')) {
+            $validator->assertSkuUnique($sku, $id);
+        }
+
+        Db::name('products')->where('id', $id)->update($data);
+        OperationLogger::log($request, 'product.update', 'product', $id, [
+            'name' => $data['name'] ?? $existing->getAttr('name'),
+        ]);
+
+        return $this->success(null, '已更新');
     }
 
     public function delete(Request $request, int $id): Response
     {
-        $existing = Db::name('products')->where('id', $id)->find();
+        $existing = ProductModel::where('id', $id)->find();
         if (!$existing) {
-            return json(['code' => 404, 'message' => '商品不存在'], 404);
+            return $this->fail(404, '商品不存在');
         }
-        Db::name('products')->where('id', $id)->delete();
-        OperationLogger::log($request, 'product.delete', 'product', $id, ['name' => $existing['name']]);
 
-        return json(['code' => 0, 'message' => '已删除']);
+        // 保持物理删除：yc_products 的 uk_products_sku 是普通唯一索引，
+        // 若改成软删除，被删商品会长期占住 SKU，删掉后无法用同一 SKU 重建。
+        // 软删除要配合「唯一索引含 deleted_at」或改业务口径，属于独立补丁，不混在这次改造里。
+        Db::name('products')->where('id', $id)->delete();
+        OperationLogger::log($request, 'product.delete', 'product', $id, [
+            'name' => $existing->getAttr('name'),
+        ]);
+
+        return $this->success(null, '已删除');
     }
 
     public function adjustStock(Request $request, int $id): Response
     {
-        $product = Db::name('products')->where('id', $id)->find();
+        $product = ProductModel::where('id', $id)->find();
         if (!$product) {
-            return json(['code' => 404, 'message' => '商品不存在'], 404);
+            return $this->fail(404, '商品不存在');
         }
+
         $change = (int) $request->post('change_quantity', 0);
         $reason = trim((string) $request->post('reason', ''));
         if ($change === 0) {
-            return json(['code' => 422, 'message' => '调整数量不能为 0'], 422);
+            return $this->fail(422, '调整数量不能为 0');
         }
         if ($reason === '') {
-            return json(['code' => 422, 'message' => '请填写调整原因'], 422);
-        }
-        $before = (int) $product['stock_quantity'];
-        $after = $before + $change;
-        if ($after < 0) {
-            return json(['code' => 422, 'message' => '库存不能为负数'], 422);
+            return $this->fail(422, '请填写调整原因');
         }
 
-        Db::transaction(function () use ($id, $request, $before, $after, $change, $reason) {
+        $before = (int) $product->getAttr('stock_quantity');
+        $after  = $before + $change;
+        if ($after < 0) {
+            return $this->fail(422, '库存不能为负数');
+        }
+
+        $adminId = $this->currentAdminId();
+        (new ProductService())->transaction(function () use ($id, $adminId, $before, $after, $change, $reason) {
             Db::name('products')->where('id', $id)->update(['stock_quantity' => $after]);
             Db::name('stock_movements')->insert([
-                'product_id' => $id,
-                'admin_id' => (int) Session::get('admin_id', 0),
+                'product_id'      => $id,
+                'admin_id'        => $adminId,
                 'change_quantity' => $change,
                 'before_quantity' => $before,
-                'after_quantity' => $after,
-                'reason' => $reason,
-                'created_at' => date('Y-m-d H:i:s'),
+                'after_quantity'  => $after,
+                'reason'          => $reason,
+                'created_at'      => date('Y-m-d H:i:s'),
             ]);
         });
 
-        OperationLogger::log($request, 'stock.adjust', 'product', $id, ['change' => $change, 'after' => $after]);
+        OperationLogger::log($request, 'stock.adjust', 'product', $id, [
+            'change' => $change,
+            'after'  => $after,
+        ]);
 
-        return json(['code' => 0, 'data' => ['stock_quantity' => $after]]);
+        return $this->success(['stock_quantity' => $after]);
     }
 
     public function movements(Request $request, int $id): Response
     {
-        $rows = Db::name('stock_movements')->where('product_id', $id)->order('id', 'desc')->limit(100)->select()->toArray();
-        return json(['code' => 0, 'data' => $rows]);
-    }
+        $rows = StockMovement::where('product_id', $id)
+            ->order('id', 'desc')
+            ->limit(100)
+            ->select()
+            ->toArray();
 
-    private function validateInput(Request $request, bool $isCreate): array
-    {
-        $name = trim((string) $request->post('name', ''));
-        if ($name === '') {
-            return ['error' => '商品名称必填'];
-        }
-        $categoryId = (int) $request->post('category_id', 0);
-        if ($categoryId <= 0 || !Db::name('categories')->where('id', $categoryId)->find()) {
-            return ['error' => '请选择有效分类'];
-        }
-        $status = (string) $request->post('status', 'draft');
-        if (!in_array($status, ['draft', 'on_sale', 'off_sale'], true)) {
-            return ['error' => '状态无效'];
-        }
-        $price = (float) $request->post('price', 0);
-        if ($price < 0) {
-            return ['error' => '价格不能为负'];
-        }
-        $stock = (int) $request->post('stock_quantity', 0);
-        if ($stock < 0) {
-            return ['error' => '库存不能为负'];
-        }
-        $threshold = (int) $request->post('warning_threshold', SettingsService::getInt('default_warning_threshold', 10));
-        if ($threshold < 0) {
-            return ['error' => '预警阈值不能为负'];
-        }
-
-        $data = [
-            'name' => $name,
-            'category_id' => $categoryId,
-            'description' => (string) $request->post('description', ''),
-            'price' => $price,
-            'stock_quantity' => $stock,
-            'warning_threshold' => $threshold,
-            'status' => $status,
-        ];
-
-        $sku = trim((string) $request->post('sku', ''));
-        if ($isCreate && $sku === '') {
-            return ['error' => 'SKU 必填'];
-        }
-        if ($sku !== '') {
-            $data['sku'] = $sku;
-        }
-
-        return $data;
+        return $this->success($rows);
     }
 }

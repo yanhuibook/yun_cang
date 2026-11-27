@@ -1,6 +1,7 @@
 <?php
 namespace app\command;
 
+use app\service\PermissionService;
 use think\console\Command;
 use think\console\Input;
 use think\console\Output;
@@ -46,7 +47,7 @@ class AdminBootstrap extends Command
         }
 
         try {
-            Db::name('admins')->insert([
+            $adminId = (int) Db::name('admins')->insertGetId([
                 'username'      => $username,
                 'password_hash' => password_hash($password, PASSWORD_DEFAULT),
                 'created_at'    => date('Y-m-d H:i:s'),
@@ -56,7 +57,17 @@ class AdminBootstrap extends Command
             return 1;
         }
 
-        $output->writeln('<info>管理员已创建。请妥善保管密码，系统不会再次显示。</info>');
+        // 必须绑定 super 角色：S2 上权限后，没有角色的管理员会被 403 锁死
+        // （schema.sql 只种了角色，没绑管理员；迁移 001 只绑了升级前已存在的管理员）
+        $permission = new PermissionService();
+        $roleId     = $permission->roleIdByCode(PermissionService::SUPER_ROLE);
+        if ($roleId <= 0) {
+            $output->writeln('<error>未找到 super 角色，管理员已创建（id=' . $adminId . '）但没有角色，请先执行：php think migrate</error>');
+            return 1;
+        }
+        $permission->bindRole($adminId, $roleId);
+
+        $output->writeln('<info>管理员已创建并绑定超级管理员角色。请妥善保管密码，系统不会再次显示。</info>');
         return 0;
     }
 }

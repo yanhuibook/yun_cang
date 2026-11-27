@@ -141,6 +141,19 @@ CREATE TABLE IF NOT EXISTS `yc_admin_role` (
   CONSTRAINT `fk_admin_role_role` FOREIGN KEY (`role_id`) REFERENCES `yc_role` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='管理员-角色';
 
+-- 角色-权限节点（S2 / P8 通过 migrations/002 补上：没有它，非超管角色无处授权）
+CREATE TABLE IF NOT EXISTS `yc_role_rule` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `role_id` BIGINT UNSIGNED NOT NULL,
+  `rule_id` BIGINT UNSIGNED NOT NULL,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_role_rule_pair` (`role_id`, `rule_id`),
+  KEY `idx_role_rule_rule` (`rule_id`),
+  CONSTRAINT `fk_role_rule_role` FOREIGN KEY (`role_id`) REFERENCES `yc_role` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_role_rule_rule` FOREIGN KEY (`rule_id`) REFERENCES `yc_rule` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='角色-权限节点';
+
 -- 分类种子数据（六项）
 INSERT IGNORE INTO `yc_categories` (`name`) VALUES
   ('数码配件'),

@@ -56,52 +56,8 @@ class SettingsService
         return (bool) self::get($key, false);
     }
 
-    public static function validate(array $input): array
-    {
-        $errors = [];
-        if (isset($input['platform_name'])) {
-            $name = trim((string) $input['platform_name']);
-            if ($name === '' || mb_strlen($name) > 100) {
-                $errors[] = '平台名称长度需为 1-100 字符';
-            }
-        }
-        if (isset($input['default_warning_threshold'])) {
-            $v = (int) $input['default_warning_threshold'];
-            if ($v < 0 || $v > 100000) {
-                $errors[] = '默认预警阈值需为 0-100000';
-            }
-        }
-        if (isset($input['operation_log_retention_days'])) {
-            $v = (int) $input['operation_log_retention_days'];
-            if ($v < 1 || $v > 3650) {
-                $errors[] = '日志保留天数需为 1-3650';
-            }
-        }
-        if (isset($input['default_category_id'])) {
-            $v = (int) $input['default_category_id'];
-            if ($v <= 0 || !Db::name('categories')->where('id', $v)->find()) {
-                $errors[] = '默认分类无效';
-            }
-        }
-        if (isset($input['low_stock_email_recipients'])) {
-            $raw = trim((string) $input['low_stock_email_recipients']);
-            if ($raw !== '') {
-                foreach (explode(',', $raw) as $email) {
-                    if (!filter_var(trim($email), FILTER_VALIDATE_EMAIL)) {
-                        $errors[] = '收件人邮箱格式无效：' . trim($email);
-                        break;
-                    }
-                }
-            }
-        }
-        if (isset($input['low_stock_email_send_time'])) {
-            $t = (string) $input['low_stock_email_send_time'];
-            if (!preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $t)) {
-                $errors[] = '发送时间需为 HH:mm 格式';
-            }
-        }
-        return $errors;
-    }
+    // 校验逻辑已迁到 app\validate\SettingsValidate（S2 / P6c），此处不再保留副本：
+    // 需要校验请用 (new SettingsValidate())->errors($input) / ->validateOrFail($input)。
 
     public static function save(array $input): void
     {

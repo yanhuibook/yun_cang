@@ -14,5 +14,8 @@
   "config": {
     "preferred-install": "dist",
     "sort-packages": true
+  },
+  "scripts": {
+    "stan": "phpstan analyse"
   }
 }
