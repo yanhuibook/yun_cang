@@ -1,0 +1,19 @@
+# 依赖与构建产物
+/vendor/
+/node_modules/
+/public/admin/dist/
+/resources/admin/node_modules/
+
+# 运行时与日志
+/runtime/
+*.log
+
+# 本地环境变量（只提交 .env.example）
+/.env
+.env.local
+
+# 编辑器与系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

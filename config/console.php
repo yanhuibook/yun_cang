@@ -1,0 +1,9 @@
+<?php
+return [
+    'commands' => [
+        'admin:bootstrap' => app\command\AdminBootstrap::class,
+        'low-stock:email' => app\command\LowStockEmail::class,
+        'operation-log:cleanup' => app\command\OperationLogCleanup::class,
+        'migrate' => app\command\Migrate::class,
+    ],
+];
