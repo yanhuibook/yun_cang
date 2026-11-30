@@ -6,19 +6,27 @@ ThinkPHP 8 + MySQL 8.4 + Vue 3 (Vite 5, Element Plus 2.13.2) 的商品与库存�
 
 ```
 app/                     ThinkPHP 应用代码
-  command/               控制台命令（管理员引导、低库存邮件、日志清理）
-  controller/            公开站点与 API 控制器
-  middleware/            会话/CSRF/管理员鉴权中间件
+  BaseController.php     控制器基类，统一成功/失败响应与分页返回
+  common.php             全局通用辅助函数（时间、字符串、数组）
+  middleware.php         全局中间件注册（会话初始化）
+  provider.php           容器绑定，注册全局异常处理
+  command/               控制台命令（管理员引导、低库存邮件、日志清理、迁移、权限扫描与授权）
+  controller/            公开站点与管理后台入口控制器
+  exception/             业务异常类与全局异常处理器
+  middleware/            管理员鉴权等应用中间件
   model/                 数据模型
-  service/               业务服务（设置、日志、邮件）
+  service/               业务服务（设置、日志、邮件、权限、商品）
+  support/               支撑类（统一业务码、权限节点解析）
   validate/              请求校验
 config/                  ThinkPHP 配置
 route/                   路由定义
 public/                  站点入口与前端构建产物目录
-  admin/                 管理后台 SPA 源码（Vue 3 + Vite 5）
+  admin/                 管理后台 SPA 构建产物（仅 dist/）
+resources/admin/         管理后台 SPA 源码（Vue 3 + Vite 5）
 database/schema.sql      MySQL 建表与分类种子数据
-template/                公开站点模板
+database/migrations/     增量迁移 SQL 与应用记录
 view/                    公开站点模板（ThinkPHP 视图目录）
+phpstan.neon             PHPStan 静态分析配置
 .env.example             环境变量占位示例（仅占位，不含真实密钥）
 ```
 
