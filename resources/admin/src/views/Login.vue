@@ -20,7 +20,8 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { ElMessage } from 'element-plus';
-import { api, setCsrfToken } from '../api';
+import { login } from '../api/auth.api';
+import { setCsrfToken } from '../utils/request';
 
 const router = useRouter();
 const username = ref('');
@@ -32,7 +33,7 @@ async function onSubmit() {
   loading.value = true;
   error.value = '';
   try {
-    const res = await api.login({ username: username.value, password: password.value });
+    const res = await login({ username: username.value, password: password.value });
     setCsrfToken(res.data.csrf_token);
     ElMessage.success('登录成功');
     router.push('/admin/dashboard');

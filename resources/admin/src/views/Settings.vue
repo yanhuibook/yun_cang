@@ -1,7 +1,7 @@
 <template>
   <div>
     <h2>系统设置</h2>
-    <el-form label-width="180px" style="max-width:640px">
+    <el-form label-width="180px" class="form-narrow">
       <el-form-item label="平台名称"><el-input v-model="form.platform_name" /></el-form-item>
       <el-form-item label="默认预警阈值"><el-input-number v-model="form.default_warning_threshold" :min="0" /></el-form-item>
       <el-form-item label="通知开关"><el-switch v-model="form.notification_enabled" /></el-form-item>
@@ -25,7 +25,8 @@
 <script setup>
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
-import { api } from '../api';
+import { settings, saveSettings, restoreDefaults } from '../api/settings.api';
+import { categories as categoriesApi } from '../api/category.api';
 
 const form = reactive({
   platform_name: '',
@@ -40,17 +41,17 @@ const form = reactive({
 const categories = ref([]);
 
 async function load() {
-  const res = await api.settings();
+  const res = await settings();
   for (const key of Object.keys(form)) {
     if (res.data[key]) form[key] = res.data[key].value;
   }
-  const catRes = await api.categories();
+  const catRes = await categoriesApi();
   categories.value = catRes.data;
 }
 
 async function save() {
   try {
-    await api.saveSettings({ ...form });
+    await saveSettings({ ...form });
     ElMessage.success('设置已保存');
   } catch (e) {
     ElMessage.error(e.message);
@@ -61,7 +62,7 @@ async function restore() {
   try {
     await ElMessageBox.confirm('恢复默认将重置所有设置项，但不会删除商品、分类、库存记录或管理员。确认继续？', '二次确认', { type: 'warning', confirmButtonText: '确认恢复' });
     await ElMessageBox.confirm('请再次确认：所有设置将恢复为默认值。', '最终确认', { type: 'warning', confirmButtonText: '确定恢复' });
-    await api.restoreDefaults();
+    await restoreDefaults();
     ElMessage.success('已恢复默认');
     await load();
   } catch (e) {

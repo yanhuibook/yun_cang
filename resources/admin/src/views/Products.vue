@@ -4,12 +4,12 @@
     <el-form inline>
       <el-form-item><el-input v-model="filters.keyword" placeholder="按名称搜索" clearable /></el-form-item>
       <el-form-item>
-        <el-select v-model="filters.category_id" placeholder="全部分类" clearable style="width: 150px">
+        <el-select v-model="filters.category_id" placeholder="全部分类" clearable class="ctrl">
           <el-option v-for="c in categories" :key="c.id" :label="c.name" :value="c.id" />
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-select v-model="filters.status" placeholder="全部状态" clearable style="width: 150px">
+        <el-select v-model="filters.status" placeholder="全部状态" clearable class="ctrl">
           <el-option v-for="s in PRODUCT_STATUS" :key="s.value" :label="s.label" :value="s.value" />
         </el-select>
       </el-form-item>
@@ -39,21 +39,14 @@
       </el-table-column>
     </el-table>
 
-    <el-pagination
-      style="margin-top:16px"
-      layout="prev, pager, next, total"
-      :total="total"
-      :page-size="10"
-      :current-page="page"
-      @current-change="load"
-    />
+    <PaginationBar :total="total" :page="page" :page-size="10" @change="load" />
 
     <el-dialog v-model="dialogVisible" :title="editing ? '编辑商品' : '新建商品'" width="560px">
       <el-form label-width="100px">
         <el-form-item label="名称" required><el-input v-model="form.name" /></el-form-item>
         <el-form-item label="SKU"><el-input v-model="form.sku" :disabled="editing" /></el-form-item>
         <el-form-item label="分类" required>
-          <el-select v-model="form.category_id" style="width: 150px">
+          <el-select v-model="form.category_id" class="ctrl">
             <el-option v-for="c in categories" :key="c.id" :label="c.name" :value="c.id" />
           </el-select>
         </el-form-item>
@@ -61,7 +54,7 @@
         <el-form-item label="库存"><el-input-number v-model="form.stock_quantity" :min="0" /></el-form-item>
         <el-form-item label="预警阈值"><el-input-number v-model="form.warning_threshold" :min="0" /></el-form-item>
         <el-form-item label="状态">
-          <el-select v-model="form.status" style="width: 150px">
+          <el-select v-model="form.status" class="ctrl">
             <el-option v-for="s in PRODUCT_STATUS" :key="s.value" :label="s.label" :value="s.value" />
           </el-select>
         </el-form-item>
@@ -87,100 +80,28 @@
 </template>
 
 <script setup>
-import { onMounted, reactive, ref } from 'vue';
-import { ElMessage, ElMessageBox } from 'element-plus';
-import { api } from '../api';
+import PaginationBar from '../components/PaginationBar.vue';
 import { PRODUCT_STATUS, productStatusLabel, productStatusType } from '../constants/enums';
+import { useProducts } from './products/utils/hook';
 
-const list = ref([]);
-const total = ref(0);
-const page = ref(1);
-const categories = ref([]);
-const filters = reactive({ keyword: '', category_id: null, status: '' });
-const dialogVisible = ref(false);
-const editing = ref(false);
-const editingId = ref(null);
-const form = reactive({ name: '', sku: '', category_id: null, price: 0, stock_quantity: 0, warning_threshold: 10, status: PRODUCT_STATUS[0].value, description: '' });
-const stockVisible = ref(false);
-const stockProductId = ref(null);
-const stockForm = reactive({ change_quantity: 0, reason: '' });
-
-async function load(p = 1) {
-  page.value = p;
-  const params = { page: p };
-  if (filters.keyword) params.keyword = filters.keyword;
-  if (filters.category_id) params.category_id = filters.category_id;
-  if (filters.status) params.status = filters.status;
-  const res = await api.products(params);
-  list.value = res.data.list;
-  total.value = res.data.total;
-}
-
-async function loadCategories() {
-  const res = await api.categories();
-  categories.value = res.data;
-}
-
-function openCreate() {
-  editing.value = false;
-  editingId.value = null;
-  Object.assign(form, { name: '', sku: '', category_id: categories.value[0]?.id || null, price: 0, stock_quantity: 0, warning_threshold: 10, status: PRODUCT_STATUS[0].value, description: '' });
-  dialogVisible.value = true;
-}
-
-function openEdit(row) {
-  editing.value = true;
-  editingId.value = row.id;
-  Object.assign(form, row);
-  dialogVisible.value = true;
-}
-
-async function save() {
-  try {
-    if (editing.value) {
-      await api.updateProduct(editingId.value, form);
-    } else {
-      await api.createProduct(form);
-    }
-    ElMessage.success('已保存');
-    dialogVisible.value = false;
-    load(page.value);
-  } catch (e) {
-    ElMessage.error(e.message);
-  }
-}
-
-async function remove(row) {
-  try {
-    await ElMessageBox.confirm('确认删除该商品？', '提示', { type: 'warning' });
-    await api.deleteProduct(row.id);
-    ElMessage.success('已删除');
-    load(page.value);
-  } catch (e) {
-    if (e !== 'cancel') ElMessage.error(e.message || '操作失败');
-  }
-}
-
-function openStock(row) {
-  stockProductId.value = row.id;
-  stockForm.change_quantity = 0;
-  stockForm.reason = '';
-  stockVisible.value = true;
-}
-
-async function submitStock() {
-  try {
-    await api.adjustStock(stockProductId.value, stockForm);
-    ElMessage.success('库存已调整');
-    stockVisible.value = false;
-    load(page.value);
-  } catch (e) {
-    ElMessage.error(e.message);
-  }
-}
-
-onMounted(async () => {
-  await loadCategories();
-  await load(1);
-});
+// 状态与行为全部来自 useProducts；模板只负责渲染
+const {
+  list,
+  total,
+  page,
+  categories,
+  filters,
+  dialogVisible,
+  editing,
+  form,
+  stockVisible,
+  stockForm,
+  load,
+  openCreate,
+  openEdit,
+  save,
+  remove,
+  openStock,
+  submitStock
+} = useProducts();
 </script>

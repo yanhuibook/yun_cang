@@ -10,31 +10,14 @@
       <el-table-column prop="detail" label="摘要" />
       <el-table-column prop="ip" label="IP" width="140" />
     </el-table>
-    <el-pagination
-      style="margin-top:16px"
-      layout="prev, pager, next, total"
-      :total="total"
-      :page-size="20"
-      :current-page="page"
-      @current-change="load"
-    />
+    <PaginationBar :total="total" :page="page" :page-size="20" @change="load" />
   </div>
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue';
-import { api } from '../api';
+import { logs } from '../api/log.api';
+import PaginationBar from '../components/PaginationBar.vue';
+import { useTable } from '../composables/useTable';
 
-const list = ref([]);
-const total = ref(0);
-const page = ref(1);
-
-async function load(p = 1) {
-  page.value = p;
-  const res = await api.logs({ page: p });
-  list.value = res.data.list;
-  total.value = res.data.total;
-}
-
-onMounted(() => load(1));
+const { list, total, page, load } = useTable(logs, 20);
 </script>

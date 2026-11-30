@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import { api, setCsrfToken } from './api';
+import { me } from './api/auth.api';
+import { setCsrfToken } from './utils/request';
 
 const routes = [
   { path: '/admin/login', component: () => import('./views/Login.vue'), meta: { public: true } },
@@ -25,7 +26,7 @@ const router = createRouter({
 router.beforeEach(async (to) => {
   if (to.meta.public) return true;
   try {
-    const res = await api.me();
+    const res = await me();
     setCsrfToken(res.data.csrf_token);
     return true;
   } catch (e) {

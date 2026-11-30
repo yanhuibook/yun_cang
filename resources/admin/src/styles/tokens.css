@@ -1,0 +1,21 @@
+:root {
+  --ctrl-width: 150px;
+  --stack-gap: 16px;
+  --form-narrow-max: 640px;
+}
+
+/* 表单控件统一宽度：取代散落的 style="width:150px"
+   Element Plus 的 el-select 会把 class 合并到根元素，故直接作用于 .el-select */
+.ctrl {
+  width: var(--ctrl-width);
+}
+
+/* 列表与分页之间的固定竖向间距 */
+.stack-gap {
+  margin-top: var(--stack-gap);
+}
+
+/* 窄表单容器 */
+.form-narrow {
+  max-width: var(--form-narrow-max);
+}

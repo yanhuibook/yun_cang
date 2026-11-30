@@ -21,12 +21,12 @@
 
 <script setup>
 import { useRouter } from 'vue-router';
-import { api } from '../api';
+import { logout as logoutApi } from '../api/auth.api';
 
 const router = useRouter();
 
 async function logout() {
-  try { await api.logout(); } catch (e) { /* ignore */ }
+  try { await logoutApi(); } catch (e) { /* ignore */ }
   router.push('/admin/login');
 }
 </script>
