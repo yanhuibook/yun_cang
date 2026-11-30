@@ -10,9 +10,7 @@
       </el-form-item>
       <el-form-item>
         <el-select v-model="filters.status" placeholder="全部状态" clearable style="width: 150px">
-          <el-option label="草稿" value="draft" />
-          <el-option label="在售" value="on_sale" />
-          <el-option label="下架" value="off_sale" />
+          <el-option v-for="s in PRODUCT_STATUS" :key="s.value" :label="s.label" :value="s.value" />
         </el-select>
       </el-form-item>
       <el-button type="primary" @click="load(1)">查询</el-button>
@@ -29,7 +27,7 @@
       <el-table-column label="状态">
         <template #default="{ row }">
           <el-tag v-if="row.stock_quantity === 0" type="danger">缺货</el-tag>
-          <el-tag v-else>{{ statusLabel(row.status) }}</el-tag>
+          <el-tag v-else :type="productStatusType(row.status)">{{ productStatusLabel(row.status) }}</el-tag>
         </template>
       </el-table-column>
       <el-table-column label="操作" width="260">
@@ -64,9 +62,7 @@
         <el-form-item label="预警阈值"><el-input-number v-model="form.warning_threshold" :min="0" /></el-form-item>
         <el-form-item label="状态">
           <el-select v-model="form.status" style="width: 150px">
-            <el-option label="草稿" value="draft" />
-            <el-option label="在售" value="on_sale" />
-            <el-option label="下架" value="off_sale" />
+            <el-option v-for="s in PRODUCT_STATUS" :key="s.value" :label="s.label" :value="s.value" />
           </el-select>
         </el-form-item>
         <el-form-item label="描述"><el-input v-model="form.description" type="textarea" /></el-form-item>
@@ -94,6 +90,7 @@
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { api } from '../api';
+import { PRODUCT_STATUS, productStatusLabel, productStatusType } from '../constants/enums';
 
 const list = ref([]);
 const total = ref(0);
@@ -103,14 +100,10 @@ const filters = reactive({ keyword: '', category_id: null, status: '' });
 const dialogVisible = ref(false);
 const editing = ref(false);
 const editingId = ref(null);
-const form = reactive({ name: '', sku: '', category_id: null, price: 0, stock_quantity: 0, warning_threshold: 10, status: 'draft', description: '' });
+const form = reactive({ name: '', sku: '', category_id: null, price: 0, stock_quantity: 0, warning_threshold: 10, status: PRODUCT_STATUS[0].value, description: '' });
 const stockVisible = ref(false);
 const stockProductId = ref(null);
 const stockForm = reactive({ change_quantity: 0, reason: '' });
-
-function statusLabel(s) {
-  return { draft: '草稿', on_sale: '在售', off_sale: '下架' }[s] || s;
-}
 
 async function load(p = 1) {
   page.value = p;
@@ -131,7 +124,7 @@ async function loadCategories() {
 function openCreate() {
   editing.value = false;
   editingId.value = null;
-  Object.assign(form, { name: '', sku: '', category_id: categories.value[0]?.id || null, price: 0, stock_quantity: 0, warning_threshold: 10, status: 'draft', description: '' });
+  Object.assign(form, { name: '', sku: '', category_id: categories.value[0]?.id || null, price: 0, stock_quantity: 0, warning_threshold: 10, status: PRODUCT_STATUS[0].value, description: '' });
   dialogVisible.value = true;
 }
 
