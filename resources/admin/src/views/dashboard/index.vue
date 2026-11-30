@@ -12,7 +12,7 @@
 
 <script setup>
 import { onMounted, reactive } from 'vue';
-import { dashboard } from '../api/dashboard.api';
+import { dashboard } from '../../api/dashboard.api';
 
 const stats = reactive({ total_products: 0, category_count: 0, on_sale_products: 0, low_stock_count: 0 });
 

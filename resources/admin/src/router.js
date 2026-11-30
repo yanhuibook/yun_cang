@@ -6,14 +6,14 @@ const routes = [
   { path: '/admin/login', component: () => import('./views/Login.vue'), meta: { public: true } },
   {
     path: '/admin',
-    component: () => import('./views/Layout.vue'),
+    component: () => import('./layouts/AdminLayout.vue'),
     children: [
       { path: '', redirect: '/admin/dashboard' },
-      { path: 'dashboard', component: () => import('./views/Dashboard.vue') },
-      { path: 'products', component: () => import('./views/Products.vue') },
-      { path: 'warnings', component: () => import('./views/Warnings.vue') },
-      { path: 'settings', component: () => import('./views/Settings.vue') },
-      { path: 'logs', component: () => import('./views/Logs.vue') }
+      { path: 'dashboard', component: () => import('./views/dashboard/index.vue') },
+      { path: 'products', component: () => import('./views/products/index.vue') },
+      { path: 'warnings', component: () => import('./views/warnings/index.vue') },
+      { path: 'settings', component: () => import('./views/settings/index.vue') },
+      { path: 'logs', component: () => import('./views/logs/index.vue') }
     ]
   }
 ];

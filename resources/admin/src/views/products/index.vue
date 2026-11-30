@@ -41,30 +41,13 @@
 
     <PaginationBar :total="total" :page="page" :page-size="10" @change="load" />
 
-    <el-dialog v-model="dialogVisible" :title="editing ? '编辑商品' : '新建商品'" width="560px">
-      <el-form label-width="100px">
-        <el-form-item label="名称" required><el-input v-model="form.name" /></el-form-item>
-        <el-form-item label="SKU"><el-input v-model="form.sku" :disabled="editing" /></el-form-item>
-        <el-form-item label="分类" required>
-          <el-select v-model="form.category_id" class="ctrl">
-            <el-option v-for="c in categories" :key="c.id" :label="c.name" :value="c.id" />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="价格"><el-input-number v-model="form.price" :min="0" :precision="2" /></el-form-item>
-        <el-form-item label="库存"><el-input-number v-model="form.stock_quantity" :min="0" /></el-form-item>
-        <el-form-item label="预警阈值"><el-input-number v-model="form.warning_threshold" :min="0" /></el-form-item>
-        <el-form-item label="状态">
-          <el-select v-model="form.status" class="ctrl">
-            <el-option v-for="s in PRODUCT_STATUS" :key="s.value" :label="s.label" :value="s.value" />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="描述"><el-input v-model="form.description" type="textarea" /></el-form-item>
-      </el-form>
-      <template #footer>
-        <el-button @click="dialogVisible = false">取消</el-button>
-        <el-button type="primary" @click="save">保存</el-button>
-      </template>
-    </el-dialog>
+    <ProductForm
+      v-model="dialogVisible"
+      :editing="editing"
+      :form="form"
+      :categories="categories"
+      @save="save"
+    />
 
     <el-dialog v-model="stockVisible" title="库存调整" width="480px">
       <el-form label-width="100px">
@@ -80,9 +63,10 @@
 </template>
 
 <script setup>
-import PaginationBar from '../components/PaginationBar.vue';
-import { PRODUCT_STATUS, productStatusLabel, productStatusType } from '../constants/enums';
-import { useProducts } from './products/utils/hook';
+import PaginationBar from '../../components/PaginationBar.vue';
+import ProductForm from './form/index.vue';
+import { PRODUCT_STATUS, productStatusLabel, productStatusType } from '../../constants/enums';
+import { useProducts } from './utils/hook';
 
 // 状态与行为全部来自 useProducts；模板只负责渲染
 const {

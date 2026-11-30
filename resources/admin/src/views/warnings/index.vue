@@ -12,9 +12,9 @@
 </template>
 
 <script setup>
-import { warnings } from '../api/product.api';
-import PaginationBar from '../components/PaginationBar.vue';
-import { useTable } from '../composables/useTable';
+import { warnings } from '../../api/product.api';
+import PaginationBar from '../../components/PaginationBar.vue';
+import { useTable } from '../../composables/useTable';
 
 const { list, total, page, load } = useTable(warnings, 10);
 </script>

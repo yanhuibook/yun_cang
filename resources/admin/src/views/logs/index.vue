@@ -15,9 +15,9 @@
 </template>
 
 <script setup>
-import { logs } from '../api/log.api';
-import PaginationBar from '../components/PaginationBar.vue';
-import { useTable } from '../composables/useTable';
+import { logs } from '../../api/log.api';
+import PaginationBar from '../../components/PaginationBar.vue';
+import { useTable } from '../../composables/useTable';
 
 const { list, total, page, load } = useTable(logs, 20);
 </script>

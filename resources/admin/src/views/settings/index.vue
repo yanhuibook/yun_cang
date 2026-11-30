@@ -25,8 +25,8 @@
 <script setup>
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
-import { settings, saveSettings, restoreDefaults } from '../api/settings.api';
-import { categories as categoriesApi } from '../api/category.api';
+import { settings, saveSettings, restoreDefaults } from '../../api/settings.api';
+import { categories as categoriesApi } from '../../api/category.api';
 
 const form = reactive({
   platform_name: '',
