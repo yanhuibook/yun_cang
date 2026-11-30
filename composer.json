@@ -13,9 +13,17 @@
   },
   "config": {
     "preferred-install": "dist",
-    "sort-packages": true
+    "sort-packages": true,
+    "allow-plugins": {
+      "phpstan/extension-installer": true
+    }
   },
   "scripts": {
     "stan": "phpstan analyse"
+  },
+  "require-dev": {
+    "phpstan/extension-installer": "*",
+    "phpstan/phpstan": "*",
+    "topthink/think-ide-helper": "^2.0"
   }
 }

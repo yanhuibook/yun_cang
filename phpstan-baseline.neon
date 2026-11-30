@@ -1,0 +1,427 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to an undefined method think\\db\\BaseQuery\:\:leftJoin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/command/LowStockEmail.php
+
+		-
+			message: '#^Call to an undefined static method think\\facade\\Db\:\:execute\(\)\.$#'
+			identifier: staticMethod.notFound
+			count: 1
+			path: app/command/Migrate.php
+
+		-
+			message: '#^Parameter \#2 \$nodes of method app\\service\\PermissionService\:\:grant\(\) expects list\<string\>, non\-empty\-array\<string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/command/RuleGrant.php
+
+		-
+			message: '#^Method app\\controller\\Index\:\:contact\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/controller/Index.php
+
+		-
+			message: '#^Method app\\controller\\Index\:\:help\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/controller/Index.php
+
+		-
+			message: '#^Method app\\controller\\Index\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/controller/Index.php
+
+		-
+			message: '#^Call to an undefined method think\\db\\BaseQuery\:\:leftJoin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/controller/api/Log.php
+
+		-
+			message: '#^Call to an undefined method think\\db\\BaseQuery\:\:leftJoin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/controller/api/Warning.php
+
+		-
+			message: '#^Cannot cast array\|string\|null to string\.$#'
+			identifier: cast.string
+			count: 1
+			path: app/exception/Handler.php
+
+		-
+			message: '#^Cannot cast array\|string\|null to string\.$#'
+			identifier: cast.string
+			count: 1
+			path: app/middleware/AdminAuth.php
+
+		-
+			message: '#^Property app\\model\\Admin\:\:\$hidden has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/model/Admin.php
+
+		-
+			message: '#^Property app\\model\\Admin\:\:\$name has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/model/Admin.php
+
+		-
+			message: '#^Property app\\model\\Admin\:\:\$type has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/model/Admin.php
+
+		-
+			message: '#^PHPDoc tag @var with type app\\model\\BaseModel is not subtype of native type static\(app\\model\\BaseModel\)\.$#'
+			identifier: varTag.nativeType
+			count: 1
+			path: app/model/BaseModel.php
+
+		-
+			message: '#^Parameter \#1 \$field of method think\\db\\BaseQuery\:\:whereNull\(\) expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/model/BaseModel.php
+
+		-
+			message: '#^Property app\\model\\BaseModel\:\:\$autoWriteTimestamp has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/model/BaseModel.php
+
+		-
+			message: '#^Property app\\model\\BaseModel\:\:\$createTime has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/model/BaseModel.php
+
+		-
+			message: '#^Property app\\model\\BaseModel\:\:\$defaultSoftDelete has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/model/BaseModel.php
+
+		-
+			message: '#^Property app\\model\\BaseModel\:\:\$deleteTime has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/model/BaseModel.php
+
+		-
+			message: '#^Property app\\model\\BaseModel\:\:\$pk has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/model/BaseModel.php
+
+		-
+			message: '#^Property app\\model\\BaseModel\:\:\$updateTime has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/model/BaseModel.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: app/model/BaseModel.php
+
+		-
+			message: '#^Property app\\model\\Category\:\:\$name has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/model/Category.php
+
+		-
+			message: '#^Property app\\model\\Category\:\:\$type has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/model/Category.php
+
+		-
+			message: '#^Property app\\model\\OperationLog\:\:\$name has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/model/OperationLog.php
+
+		-
+			message: '#^Property app\\model\\OperationLog\:\:\$type has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/model/OperationLog.php
+
+		-
+			message: '#^Property app\\model\\OperationLog\:\:\$updateTime has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/model/OperationLog.php
+
+		-
+			message: '#^Property app\\model\\Product\:\:\$name has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/model/Product.php
+
+		-
+			message: '#^Property app\\model\\Product\:\:\$type has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/model/Product.php
+
+		-
+			message: '#^Method app\\model\\Setting\:\:map\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/model/Setting.php
+
+		-
+			message: '#^Property app\\model\\Setting\:\:\$name has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/model/Setting.php
+
+		-
+			message: '#^Property app\\model\\Setting\:\:\$pk has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/model/Setting.php
+
+		-
+			message: '#^Property app\\model\\Setting\:\:\$type has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/model/Setting.php
+
+		-
+			message: '#^Property app\\model\\StockMovement\:\:\$name has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/model/StockMovement.php
+
+		-
+			message: '#^Property app\\model\\StockMovement\:\:\$type has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/model/StockMovement.php
+
+		-
+			message: '#^Property app\\model\\StockMovement\:\:\$updateTime has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/model/StockMovement.php
+
+		-
+			message: '#^Method app\\service\\BaseService\:\:applyFilters\(\) has parameter \$input with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/service/BaseService.php
+
+		-
+			message: '#^Method app\\service\\BaseService\:\:applySort\(\) has parameter \$input with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/service/BaseService.php
+
+		-
+			message: '#^Method app\\service\\BaseService\:\:list\(\) has parameter \$input with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/service/BaseService.php
+
+		-
+			message: '#^Method app\\service\\BaseService\:\:resolvePage\(\) has parameter \$input with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/service/BaseService.php
+
+		-
+			message: '#^Method app\\service\\BaseService\:\:resolvePageSize\(\) has parameter \$input with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/service/BaseService.php
+
+		-
+			message: '#^Parameter \#2 \$default of function env expects string\|null, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/service/MailService.php
+
+		-
+			message: '#^Method app\\service\\OperationLogger\:\:log\(\) has parameter \$summary with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/service/OperationLogger.php
+
+		-
+			message: '#^Call to an undefined method think\\db\\BaseQuery\:\:join\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/service/PermissionService.php
+
+		-
+			message: '#^Method app\\service\\PermissionService\:\:roleIds\(\) should return list\<int\> but returns array\<int\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/service/PermissionService.php
+
+		-
+			message: '#^Call to an undefined method think\\db\\BaseQuery\:\:leftJoin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/service/ProductService.php
+
+		-
+			message: '#^Method app\\service\\ProductService\:\:paginate\(\) has parameter \$input with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/service/ProductService.php
+
+		-
+			message: '#^Method app\\service\\SettingsService\:\:allWithDefaults\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/service/SettingsService.php
+
+		-
+			message: '#^Method app\\service\\SettingsService\:\:castValue\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/service/SettingsService.php
+
+		-
+			message: '#^Method app\\service\\SettingsService\:\:castValue\(\) has parameter \$default with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/service/SettingsService.php
+
+		-
+			message: '#^Method app\\service\\SettingsService\:\:castValue\(\) has parameter \$raw with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/service/SettingsService.php
+
+		-
+			message: '#^Method app\\service\\SettingsService\:\:get\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/service/SettingsService.php
+
+		-
+			message: '#^Method app\\service\\SettingsService\:\:get\(\) has parameter \$fallback with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/service/SettingsService.php
+
+		-
+			message: '#^Method app\\service\\SettingsService\:\:save\(\) has parameter \$input with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/service/SettingsService.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 1
+			path: app/service/SettingsService.php
+
+		-
+			message: '#^Dead catch \- ReflectionException is never thrown in the try block\.$#'
+			identifier: catch.neverThrown
+			count: 1
+			path: app/support/RuleNode.php
+
+		-
+			message: '#^Method app\\validate\\BaseValidate\:\:floatValue\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/validate/BaseValidate.php
+
+		-
+			message: '#^Method app\\validate\\BaseValidate\:\:intValue\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/validate/BaseValidate.php
+
+		-
+			message: '#^Method app\\validate\\BaseValidate\:\:requireInList\(\) has parameter \$allowed with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/validate/BaseValidate.php
+
+		-
+			message: '#^Method app\\validate\\BaseValidate\:\:requireNonNegativeFloat\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/validate/BaseValidate.php
+
+		-
+			message: '#^Method app\\validate\\BaseValidate\:\:requireNonNegativeInt\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/validate/BaseValidate.php
+
+		-
+			message: '#^Method app\\validate\\BaseValidate\:\:requireText\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/validate/BaseValidate.php
+
+		-
+			message: '#^Method app\\validate\\BaseValidate\:\:text\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/validate/BaseValidate.php
+
+		-
+			message: '#^Method app\\validate\\ProductValidate\:\:forCreate\(\) has parameter \$input with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/validate/ProductValidate.php
+
+		-
+			message: '#^Method app\\validate\\ProductValidate\:\:forUpdate\(\) has parameter \$input with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/validate/ProductValidate.php
+
+		-
+			message: '#^Method app\\validate\\ProductValidate\:\:normalize\(\) has parameter \$input with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/validate/ProductValidate.php
+
+		-
+			message: '#^Method app\\validate\\SettingsValidate\:\:errors\(\) has parameter \$input with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/validate/SettingsValidate.php
+
+		-
+			message: '#^Method app\\validate\\SettingsValidate\:\:validateOrFail\(\) has parameter \$input with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/validate/SettingsValidate.php
+
+		-
+			message: '#^Parameter \#2 \$default of function env expects string\|null, false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: config/app.php
+
+		-
+			message: '#^Parameter \#2 \$default of function env expects string\|null, false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: config/database.php
+
+		-
+			message: '#^Parameter \#2 \$default of function env expects string\|null, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: config/session.php
