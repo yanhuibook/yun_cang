@@ -4,7 +4,8 @@
   "type": "project",
   "require": {
     "php": ">=8.0",
-    "topthink/framework": "^8.0"
+    "topthink/framework": "^8.0",
+    "ymwl/think8-mcp": "^1.0"
   },
   "autoload": {
     "psr-4": {

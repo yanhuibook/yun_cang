@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9836da96eaa918408552a3555d9740d2",
+    "content-hash": "9bcb71712c0da9b664beee081e008c7f",
     "packages": [
         {
             "name": "psr/container",
@@ -422,6 +422,62 @@
                 "source": "https://github.com/top-think/think-validate/tree/v3.0.7"
             },
             "time": "2025-06-11T05:51:40+00:00"
+        },
+        {
+            "name": "ymwl/think8-mcp",
+            "version": "v1.0.5",
+            "dist": {
+                "type": "zip",
+                "url": "https://mirrors.cloud.tencent.com/repository/composer/ymwl/think8-mcp/v1.0.5/ymwl-think8-mcp-v1.0.5.zip",
+                "reference": "47bbae424b399cea23651a7f1f4135570e453c01",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.0.0",
+                "topthink/framework": "^8.0"
+            },
+            "suggest": {
+                "friendsofphp/php-cs-fixer": "用于 format_code 工具的代码格式化功能（^3.0）"
+            },
+            "type": "library",
+            "extra": {
+                "think": {
+                    "config": {
+                        "mcp": "config/mcp.php"
+                    },
+                    "services": [
+                        "ymwl\\think8mcp\\McpServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "ymwl\\think8mcp\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "ymwl",
+                    "email": "com_80zx@163.com"
+                }
+            ],
+            "description": "MCP (Model Context Protocol) server for ThinkPHP 8.x — let AI tools (Claude Code, Cursor, Windsurf) understand and operate your project.",
+            "keywords": [
+                "ai",
+                "claude",
+                "cursor",
+                "mcp",
+                "model-context-protocol",
+                "thinkphp"
+            ],
+            "support": {
+                "issues": "https://github.com/ymwl/think8-mcp/issues",
+                "source": "https://github.com/ymwl/think8-mcp/tree/v1.0.5"
+            },
+            "time": "2026-11-29T12:14:55+00:00"
         }
     ],
     "packages-dev": [

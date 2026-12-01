@@ -5,6 +5,7 @@
       <el-menu :default-active="$route.path" router background-color="#1e293b" text-color="#cbd5e1" active-text-color="#60a5fa">
         <el-menu-item index="/admin/dashboard">仪表盘</el-menu-item>
         <el-menu-item index="/admin/products">商品管理</el-menu-item>
+        <el-menu-item index="/admin/users">用户管理</el-menu-item>
         <el-menu-item index="/admin/warnings">库存预警</el-menu-item>
         <el-menu-item index="/admin/settings">系统设置</el-menu-item>
         <el-menu-item index="/admin/logs">操作日志</el-menu-item>

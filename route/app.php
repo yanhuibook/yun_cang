@@ -6,6 +6,7 @@ use app\controller\api\Dashboard;
 use app\controller\api\Log;
 use app\controller\api\Product;
 use app\controller\api\Settings;
+use app\controller\api\User;
 use app\controller\api\Warning;
 use app\controller\Index;
 use app\middleware\AdminAuth;
@@ -47,6 +48,12 @@ Route::group('api/admin', function () {
     Route::delete('products/<id>', [Product::class, 'delete']);
     Route::post('products/<id>/stock', [Product::class, 'adjustStock']);
     Route::get('products/<id>/movements', [Product::class, 'movements']);
+
+    Route::get('users', [User::class, 'index']);
+    Route::post('users', [User::class, 'store']);
+    Route::get('users/<id>', [User::class, 'show']);
+    Route::put('users/<id>', [User::class, 'update']);
+    Route::delete('users/<id>', [User::class, 'delete']);
 
     Route::get('warnings', [Warning::class, 'index']);
 
