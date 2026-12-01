@@ -29,6 +29,7 @@ export const pageSchema = {
     highlightCurrentRow: true,
     headerCellStyle: { background: '#f5f7fa' },
     apiParams: { url: '/api/admin/users' },
+    configTableOut: { total: 'total', tableData: 'data', pageSize: 'pageSize', current: 'pageIndex' },
     rowkey: 'id'
   },
   dialogs: {

@@ -1,10 +1,6 @@
 <template>
   <div>
     <h2>用户管理</h2>
-    <p class="es-demo-note">
-      本页由 es-plus MCP 生成后人工适配。后端 <code>/api/admin/users</code> 尚未实现，
-      因此表格会空；生成链路（schema → SFC → build）本身已验证通过。
-    </p>
     <es-crud-page
       ref="crudRef"
       :schema="pageSchema"
@@ -30,7 +26,7 @@ async function fetchData(params) {
     method: 'GET',
     params: { ...params.formParams, pageIndex: params.pageIndex, pageSize: params.pageSize }
   });
-  // 项目后端统一返回 { code, data: { list, total } }；es-plus 默认吃 { data, total }
+  // 项目后端返回 { code, data: { list, total } }；字段映射由 schema.js 的 configTableOut 声明
   return {
     data: res?.data?.list || res?.data || [],
     total: res?.data?.total || 0,
@@ -68,19 +64,4 @@ function handleDialogConfirm(dialogKey, data) {
 function handleBtnClick() {}
 </script>
 
-<style scoped>
-.es-demo-note {
-  margin: 8px 0 16px;
-  padding: 8px 12px;
-  background: #fdf6ec;
-  border: 1px solid #f5dab1;
-  border-radius: 4px;
-  color: #8a6d3b;
-  font-size: 13px;
-}
-.es-demo-note code {
-  background: #fff;
-  padding: 1px 4px;
-  border-radius: 3px;
-}
-</style>
+
