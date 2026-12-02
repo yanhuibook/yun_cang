@@ -10,7 +10,7 @@ export function useTable(fetcher, pageSize = 10) {
     page.value = p;
     loading.value = true;
     try {
-      const res = await fetcher({ page: p });
+      const res = await fetcher({ page: p, page_size: pageSize });
       list.value = res.data?.list ?? [];
       total.value = res.data?.total ?? 0;
     } finally {

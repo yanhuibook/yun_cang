@@ -9,7 +9,7 @@
         <el-form-item label="密码">
           <el-input v-model="password" type="password" autocomplete="current-password" show-password />
         </el-form-item>
-        <el-button type="primary" native-type="submit" :loading="loading" style="width:100%">登录</el-button>
+        <el-button type="primary" native-type="submit" :loading="loading" class="login-btn">登录</el-button>
       </el-form>
       <p v-if="error" class="error">{{ error }}</p>
     </el-card>
@@ -49,4 +49,5 @@ async function onSubmit() {
 .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f1f5f9; }
 .login-card { width: 360px; }
 .error { color: #dc2626; }
+.login-btn { width: 100%; }
 </style>

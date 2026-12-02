@@ -3,6 +3,7 @@ import { ElMessage, ElMessageBox } from 'element-plus';
 import { products, createProduct, updateProduct, deleteProduct, adjustStock } from '../../../api/product.api';
 import { categories as categoriesApi } from '../../../api/category.api';
 import { PRODUCT_STATUS } from '../../../constants/enums';
+import { useTable } from '../../../composables/useTable';
 
 /** 新建/编辑表单的初始值（category_id 在 openCreate 时按分类列表覆盖） */
 function defaultForm() {
@@ -28,9 +29,6 @@ function defaultForm() {
  *   - 挂载时先取分类、再取列表
  */
 export function useProducts() {
-  const list = ref([]);
-  const total = ref(0);
-  const page = ref(1);
   const categories = ref([]);
   const filters = reactive({ keyword: '', category_id: null, status: '' });
 
@@ -43,16 +41,17 @@ export function useProducts() {
   const stockProductId = ref(null);
   const stockForm = reactive({ change_quantity: 0, reason: '' });
 
-  async function load(p = 1) {
-    page.value = p;
-    const params = { page: p };
-    if (filters.keyword) params.keyword = filters.keyword;
-    if (filters.category_id) params.category_id = filters.category_id;
-    if (filters.status) params.status = filters.status;
-    const res = await products(params);
-    list.value = res.data.list;
-    total.value = res.data.total;
-  }
+  // 列表状态与解包统一交给 useTable（契约 §2.3）；fetcher 只负责拼筛选参数、返回原始响应。
+  const { list, total, page, load } = useTable(
+    (params) => {
+      const query = { ...params };
+      if (filters.keyword) query.keyword = filters.keyword;
+      if (filters.category_id) query.category_id = filters.category_id;
+      if (filters.status) query.status = filters.status;
+      return products(query);
+    },
+    10
+  );
 
   async function loadCategories() {
     const res = await categoriesApi();
@@ -119,7 +118,7 @@ export function useProducts() {
 
   onMounted(async () => {
     await loadCategories();
-    await load(1);
+    // useTable 内部已在 onMounted 自动 load(1)，此处不再重复加载列表
   });
 
   return {
