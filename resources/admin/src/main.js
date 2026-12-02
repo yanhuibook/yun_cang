@@ -1,5 +1,6 @@
 import { createApp } from 'vue';
 import ElementPlus from 'element-plus';
+import zhCn from 'element-plus/es/locale/lang/zh-cn';
 import 'element-plus/dist/index.css';
 import EsPlus from '@es-plus/vue3';
 import '@es-plus/vue3/dist/style.css';
@@ -23,7 +24,7 @@ function esPlusHttpRequest(params) {
 }
 
 const app = createApp(App);
-app.use(ElementPlus);
+app.use(ElementPlus, { locale: zhCn });
 app.use(EsPlus, { httpRequest: esPlusHttpRequest });
 app.use(router);
 app.mount('#app');
