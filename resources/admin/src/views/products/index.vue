@@ -1,21 +1,27 @@
 <template>
-  <div>
-    <h2>商品管理</h2>
-    <el-form inline>
-      <el-form-item><el-input v-model="filters.keyword" placeholder="按名称搜索" clearable /></el-form-item>
-      <el-form-item>
-        <el-select v-model="filters.category_id" placeholder="全部分类" clearable class="ctrl">
-          <el-option v-for="c in categories" :key="c.id" :label="c.name" :value="c.id" />
-        </el-select>
-      </el-form-item>
-      <el-form-item>
-        <el-select v-model="filters.status" placeholder="全部状态" clearable class="ctrl">
-          <el-option v-for="s in PRODUCT_STATUS" :key="s.value" :label="s.label" :value="s.value" />
-        </el-select>
-      </el-form-item>
-      <el-button type="primary" @click="load(1)">查询</el-button>
+  <PageContainer title="商品管理" description="维护商品信息与库存状态">
+    <template #search>
+      <el-form inline>
+        <el-form-item><el-input v-model="filters.keyword" placeholder="按名称搜索" clearable /></el-form-item>
+        <el-form-item>
+          <el-select v-model="filters.category_id" placeholder="全部分类" clearable class="ctrl">
+            <el-option v-for="c in categories" :key="c.id" :label="c.name" :value="c.id" />
+          </el-select>
+        </el-form-item>
+        <el-form-item>
+          <el-select v-model="filters.status" placeholder="全部状态" clearable class="ctrl">
+            <el-option v-for="s in PRODUCT_STATUS" :key="s.value" :label="s.label" :value="s.value" />
+          </el-select>
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" @click="load(1)">查询</el-button>
+        </el-form-item>
+      </el-form>
+    </template>
+
+    <template #toolbar>
       <el-button @click="openCreate">新建商品</el-button>
-    </el-form>
+    </template>
 
     <el-table :data="list" border>
       <el-table-column prop="name" label="商品名称" />
@@ -39,7 +45,9 @@
       </el-table-column>
     </el-table>
 
-    <PaginationBar :total="total" :page="page" :page-size="10" @change="load" />
+    <template #footer>
+      <PaginationBar :total="total" :page="page" :page-size="pageSize" @change="load" @size-change="setPageSize" />
+    </template>
 
     <ProductForm
       v-model="dialogVisible"
@@ -59,10 +67,11 @@
         <el-button type="primary" @click="submitStock">提交</el-button>
       </template>
     </el-dialog>
-  </div>
+  </PageContainer>
 </template>
 
 <script setup>
+import PageContainer from '../../components/PageContainer.vue';
 import PaginationBar from '../../components/PaginationBar.vue';
 import ProductForm from './form/index.vue';
 import { PRODUCT_STATUS, productStatusLabel, productStatusType } from '../../constants/enums';
@@ -73,6 +82,8 @@ const {
   list,
   total,
   page,
+  pageSize,
+  setPageSize,
   categories,
   filters,
   dialogVisible,

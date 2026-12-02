@@ -1,18 +1,22 @@
 <template>
-  <div class="stack-gap">
-    <h2>用户管理</h2>
-    <el-form inline :model="filters" @submit.prevent="load(1)">
-      <el-form-item>
-        <el-input v-model="filters.username" placeholder="按用户名搜索" clearable class="ctrl" />
-      </el-form-item>
-      <el-form-item>
-        <el-input v-model="filters.roles" placeholder="按角色搜索" clearable class="ctrl" />
-      </el-form-item>
-      <el-form-item>
-        <el-button type="primary" native-type="submit">查询</el-button>
-        <el-button type="primary" @click="openCreate">新建用户</el-button>
-      </el-form-item>
-    </el-form>
+  <PageContainer title="用户管理" description="管理系统用户与角色分配">
+    <template #search>
+      <el-form inline :model="filters" @submit.prevent="load(1)">
+        <el-form-item>
+          <el-input v-model="filters.username" placeholder="按用户名搜索" clearable class="ctrl" />
+        </el-form-item>
+        <el-form-item>
+          <el-input v-model="filters.roles" placeholder="按角色搜索" clearable class="ctrl" />
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" native-type="submit">查询</el-button>
+        </el-form-item>
+      </el-form>
+    </template>
+
+    <template #toolbar>
+      <el-button type="primary" @click="openCreate">新建用户</el-button>
+    </template>
 
     <el-table :data="list" border v-loading="loading">
       <el-table-column prop="id" label="ID" width="80" />
@@ -27,7 +31,9 @@
       </el-table-column>
     </el-table>
 
-    <PaginationBar :total="total" :page="page" :page-size="pageSize" @change="load" />
+    <template #footer>
+      <PaginationBar :total="total" :page="page" :page-size="pageSize" @change="load" @size-change="setPageSize" />
+    </template>
 
     <el-dialog v-model="dialogVisible" :title="editing ? '编辑用户' : '新建用户'" width="480px">
       <el-form label-width="100px">
@@ -46,18 +52,19 @@
         <el-button type="primary" :loading="saving" @click="save">确定</el-button>
       </template>
     </el-dialog>
-  </div>
+  </PageContainer>
 </template>
 
 <script setup>
 import { reactive, ref } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
+import PageContainer from '../../components/PageContainer.vue';
 import PaginationBar from '../../components/PaginationBar.vue';
 import { useTable } from '../../composables/useTable';
 import { users, createUser, updateUser, deleteUser } from '../../api/users.api';
 
 const filters = reactive({ username: '', roles: '' });
-const { list, total, page, pageSize, loading, load } = useTable(
+const { list, total, page, pageSize, loading, load, setPageSize } = useTable(
   (params) => {
     const query = { ...params };
     if (filters.username) query.username = filters.username;

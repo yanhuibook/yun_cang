@@ -1,6 +1,5 @@
 <template>
-  <div>
-    <h2>系统设置</h2>
+  <PageContainer title="系统设置" description="配置平台名称、预警策略与通知方式">
     <el-form label-width="180px" class="form-narrow">
       <el-form-item label="平台名称"><el-input v-model="form.platform_name" /></el-form-item>
       <el-form-item label="默认预警阈值"><el-input-number v-model="form.default_warning_threshold" :min="0" /></el-form-item>
@@ -14,17 +13,19 @@
       <el-form-item label="低库存邮件开关"><el-switch v-model="form.low_stock_email_enabled" /></el-form-item>
       <el-form-item label="邮件收件人"><el-input v-model="form.low_stock_email_recipients" placeholder="逗号分隔" /></el-form-item>
       <el-form-item label="发送时间"><el-input v-model="form.low_stock_email_send_time" placeholder="HH:mm" /></el-form-item>
-      <el-form-item>
-        <el-button type="primary" @click="save">保存</el-button>
-        <el-button type="danger" @click="restore">恢复默认</el-button>
-      </el-form-item>
     </el-form>
-  </div>
+
+    <template #footer>
+      <el-button type="primary" @click="save">保存</el-button>
+      <el-button type="danger" @click="restore">恢复默认</el-button>
+    </template>
+  </PageContainer>
 </template>
 
 <script setup>
 import { onMounted, reactive, ref } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
+import PageContainer from '../../components/PageContainer.vue';
 import { settings, saveSettings, restoreDefaults } from '../../api/settings.api';
 import { categories as categoriesApi } from '../../api/category.api';
 

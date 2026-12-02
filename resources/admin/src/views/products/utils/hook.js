@@ -42,7 +42,7 @@ export function useProducts() {
   const stockForm = reactive({ change_quantity: 0, reason: '' });
 
   // 列表状态与解包统一交给 useTable（契约 §2.3）；fetcher 只负责拼筛选参数、返回原始响应。
-  const { list, total, page, load } = useTable(
+  const { list, total, page, pageSize, load, setPageSize } = useTable(
     (params) => {
       const query = { ...params };
       if (filters.keyword) query.keyword = filters.keyword;
@@ -125,6 +125,8 @@ export function useProducts() {
     list,
     total,
     page,
+    pageSize,
+    setPageSize,
     categories,
     filters,
     dialogVisible,
